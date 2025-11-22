@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Generador de Firmas – Alpha Contract</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <style>
+    :root {
+      --bg: #f4f4f4;
+      --card: #ffffff;
+      --text: #222;
+      --border: #ddd;
+      --radius: 10px;
+      --font: Arial, Helvetica, sans-serif;
+      --button-dark: #111;
+      --button-light: #e7e7e7;
+    }
+
+    body {
+      margin: 0;
+      padding: 30px;
+      background: var(--bg);
+      font-family: var(--font);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 960px;
+      background: var(--card);
+      padding: 32px;
+      border-radius: var(--radius);
+      box-shadow: 0 4px 18px rgba(0,0,0,0.08);
+    }
+
+    .brand-logo {
+      max-width: 230px;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-size: 22px;
+      margin-bottom: 8px;
+    }
+
+    p.sub {
+      font-size: 13px;
+      color: #666;
+      margin-top: 4px;
+      margin-bottom: 20px;
+    }
+
+    .block {
+      margin-bottom: 25px;
+    }
+
+    .form-row {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .field {
+      flex: 1;
+      min-width: 200px;
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+
+    input,
+    select {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 14px;
+    }
+
+    input[type="color"] {
+      padding: 0;
+      height: 38px;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 12px;
+      margin: 20px 0;
+    }
+
+    button {
+      padding: 10px 18px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .dark-btn {
+      background: var(--button-dark);
+      color: white;
+    }
+
+    .light-btn {
+      background: var(--button-light);
+      color: var(--text);
+    }
+
+    .section-title {
+      font-size: 14px;
+      margin: 30px 0 10px;
+      font-weight: 700;
+      color: #555;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    #preview-wrapper {
+      background: #fafafa;
+      padding: 20px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      overflow-x: auto;
+    }
+
+    #htmlOutput {
+      width: 100%;
+      height: 240px;
+      font-family: monospace;
+      font-size: 12px;
+      padding: 12px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      white-space: pre;
+    }
+
+    .instructions {
+      font-size: 13px;
+      line-height: 1.55;
+      color: #333;
+      margin-top: 25px;
+    }
+
+    .instructions h2 {
+      font-size: 15px;
+      margin-top: 18px;
+      margin-bottom: 6px;
+    }
+
+    .instructions ol {
+      margin-left: 18px;
+    }
+
+    .separator {
+      height: 1px;
+      background: #e0e0e0;
+      margin: 30px 0;
+    }
+  </style>
+</head>
+
+<body>
+<div class="container">
+
+  <!-- LOGO SUPERIOR -->
+  <img src="https://raw.githubusercontent.com/empk/firma-cliente/main/logo%20texto%20negro%404x-8.png" 
+       class="brand-logo" alt="Alpha Contract">
+
+  <h1>Generador de firmas de email</h1>
+  <p class="sub">Completa los campos y genera tu firma corporativa lista para Gmail y Outlook.</p>
+
+  <!-- FORMULARIO -->
+  <div class="block">
+    <div class="form-row">
+      <div class="field">
+        <label>Nombre y apellidos</label>
+        <input type="text" id="nombre" value="Dalmary Rubio">
+      </div>
+      <div class="field">
+        <label>Email</label>
+        <input type="email" id="email" value="drubio@alphacontract.es">
+      </div>
+      <div class="field">
+        <label>Teléfono móvil</label>
+        <input type="text" id="telefono" value="M. +34 689 557 194">
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="field">
+        <label>Color corporativo</label>
+        <select id="colorPreset">
+          <option value="#E6BE45">Dorado (#E6BE45)</option>
+          <option value="#788CC4">Azul (#788CC4)</option>
+          <option value="#BCB5AB">Arena (#BCB5AB)</option>
+          <option value="#FCF3E9">Marfil (#FCF3E9)</option>
+          <option value="#8B8277">Taupe (#8B8277)</option>
+          <option value="custom">Personalizado</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>Color personalizado</label>
+        <input type="color" id="customColor" value="#E6BE45">
+      </div>
+
+      <div class="field">
+        <label>Logo Grupo Lignam</label>
+        <select id="logoVariant">
+          <option value="color">Color</option>
+          <option value="white">Blanco</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>Teléfono fijo</label>
+        <input type="text" id="telefonoFijo" value="T. +34 925 120 229">
+      </div>
+    </div>
+  </div>
+
+  <!-- BOTONES -->
+  <div class="buttons">
+    <button class="dark-btn" id="generateBtn">Generar firma</button>
+    <button class="light-btn" id="copyBtn">Copiar HTML</button>
+  </div>
+
+  <!-- PREVIEW -->
+  <div class="section-title">Vista previa</div>
+  <div id="preview-wrapper">
+    <div id="preview"></div>
+  </div>
+
+  <!-- HTML -->
+  <div class="section-title">Código HTML generado</div>
+  <textarea id="htmlOutput" readonly></textarea>
+
+  <div class="separator"></div>
+
+  <!-- INSTRUCCIONES -->
+  <div class="instructions">
+    <h2>Cómo instalar la firma en Gmail</h2>
+    <ol>
+      <li>Pulsa “Copiar HTML”.</li>
+      <li>En Gmail, crea un correo nuevo.</li>
+      <li>Pega el HTML → Gmail lo convertirá en la firma visual.</li>
+      <li>Selecciona la firma con el ratón y cópiala.</li>
+      <li>Ve a Configuración → Ver todos los ajustes → General → Firma.</li>
+      <li>Crea una firma nueva y pega la firma visual.</li>
+      <li>Guarda los cambios.</li>
+    </ol>
+
+    <h2>Cómo instalar la firma en Outlook</h2>
+    <ol>
+      <li>Pulsa “Copiar HTML”.</li>
+      <li>En Outlook, abre un mensaje nuevo.</li>
+      <li>Asegúrate de que está en formato HTML.</li>
+      <li>Pega el HTML: Outlook mostrará la firma ya maquetada.</li>
+      <li>Selecciona la firma renderizada y cópiala.</li>
+      <li>Ve a Archivo → Opciones → Correo → Firmas.</li>
+      <li>Pega la firma en una nueva firma.</li>
+      <li>Asigna la firma a mensajes nuevos y/o respuestas.</li>
+    </ol>
+  </div>
+
+</div>
+
+<script>
+  const logoAlphaUrl = "https://raw.githubusercontent.com/empk/firma-cliente/main/logo%20texto%20negro%404x-8.png";
+  const logoLignamColorUrl = "https://raw.githubusercontent.com/empk/firma-cliente/main/logo%20grupo%20lignam%402x.png";
+  const logoLignamWhiteUrl = "https://raw.githubusercontent.com/empk/firma-cliente/main/logo-grupo-lignam%402xwhite.png";
+
+  const legalBlock = `
+Ctra. Cabañas, s/n 45300 Ocaña, Toledo · maderasmedina.com |
+<strong>Advertencia Legal:</strong> Responsable: MADERAS MEDINA S.L. / B45035854 / Carretera de Cabañas s/n, 45300 Ocaña, Toledo / info@maderasmedina.com / 925120229 |
+<strong>Finalidad principal:</strong> Gestionar la relación comercial/profesional y atender las consultas o la información que nos solicita. |
+<strong>Derechos:</strong> Acceso, rectificación, supresión y portabilidad de sus datos, de limitación y oposición a su tratamiento, así como a no ser objeto de decisiones basadas únicamente en el tratamiento automatizado de sus datos, cuando procedan. |
+<strong>Información adicional:</strong> Puede consultar la información adicional y detallada sobre nuestra política de privacidad en maderasmedina.com o escribiendo al correo electrónico rgpd@maderasmedina.com. |
+<strong>Confidencialidad:</strong> Si Ud. no es el destinatario y recibe este mail/fax por error, rogamos se ponga en contacto con nosotros y destruya de inmediato el mail/fax recibido con todos sus documentos adjuntos, sin leerlos ni hacer ningún uso de los datos que en ellos figuren, ateniéndose a las consecuencias que de un uso indebido de dichos datos puedan derivarse.
+  `;
+
+  function generateSignatureHTML() {
+    const nombre = document.getElementById("nombre").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const telefono = document.getElementById("telefono").value.trim();
+    const telefonoFijo = document.getElementById("telefonoFijo").value.trim();
+    const preset = document.getElementById("colorPreset").value;
+    const customColor = document.getElementById("customColor").value.trim();
+    const logoVariant = document.getElementById("logoVariant").value;
+
+    const bgColor = preset === "custom" ? customColor : preset;
+    const logoLignam = logoVariant === "white" ? logoLignamWhiteUrl : logoLignamColorUrl;
+
+    const html = `
+<table cellpadding="0" cellspacing="0" border="0" style="font-family:Arial;padding:20px;">
+  <tr>
+    <td>
+
+      <!-- BLOQUE PRINCIPAL 3x3 -->
+      <table cellpadding="0" cellspacing="0" border="0" style="width:600px;background:${bgColor};">
+        <!-- Fila 1: Alpha / Nombre / Web -->
+        <tr>
+          <td style="width:33%;padding:20px 30px 0 20px;vertical-align:top;">
+            <img src="${logoAlphaUrl}" style="max-width:200px;height:auto;display:block;border:0;" alt="Alpha Contract">
+          </td>
+          <td style="width:33%;padding:20px 30px 0 30px;vertical-align:top;">
+            <div style="font-weight:700;font-size:14px;">${nombre}</div>
+          </td>
+          <td style="width:33%;padding:20px 20px 0 30px;vertical-align:top;">
+            <div style="font-weight:700;font-size:14px;">
+              <a href="https://www.alphacontract.es" style="color:#000;text-decoration:none;">www.alphacontract.es</a>
+            </div>
+          </td>
+        </tr>
+
+        <!-- Fila 2: Grupo Lignam / Email / Dirección -->
+        <tr>
+          <td style="padding:6px 30px 0 20px;vertical-align:top;">
+            <img src="${logoLignam}" style="max-width:120px;height:auto;display:block;border:0;" alt="Grupo Lignam">
+          </td>
+          <td style="padding:6px 30px 0 30px;vertical-align:top;">
+            <a href="mailto:${email}" style="color:#000;text-decoration:underline;font-size:14px;">${email}</a>
+          </td>
+          <td style="padding:6px 20px 0 30px;vertical-align:top;">
+            <div style="font-size:14px;line-height:1.3;">
+              Calle de Padilla, 3.<br>28006. Madrid.
+            </div>
+          </td>
+        </tr>
+
+        <!-- Fila 3: LinkedIn / Móvil / Teléfono fijo -->
+        <tr>
+          <td style="padding:14px 30px 20px 20px;vertical-align:top;">
+            <a href="https://www.linkedin.com/company/alpha-contract/" target="_blank" style="text-decoration:none;">
+              <div style="width:22px;height:22px;background:#000;border-radius:4px;color:#fff;font-weight:bold;font-size:14px;line-height:22px;text-align:center;">in</div>
+            </a>
+          </td>
+          <td style="padding:14px 30px 20px 30px;vertical-align:top;">
+            <div style="font-size:14px;">${telefono}</div>
+          </td>
+          <td style="padding:14px 20px 20px 30px;vertical-align:top;">
+            <div style="font-size:14px;">${telefonoFijo}</div>
+          </td>
+        </tr>
+      </table>
+
+      <!-- BLOQUE LEGAL -->
+      <table cellpadding="0" cellspacing="0" border="0" style="width:600px;margin-top:12px;">
+        <tr>
+          <td style="font-size:9px;line-height:1.3;color:#000;">
+            ${legalBlock}
+          </td>
+        </tr>
+      </table>
+
+    </td>
+  </tr>
+</table>
+    `.trim();
+
+    return html;
+  }
+
+  function updateSignature() {
+    const html = generateSignatureHTML();
+    document.getElementById("htmlOutput").value = html;
+    document.getElementById("preview").innerHTML = html;
+  }
+
+  document.getElementById("generateBtn").onclick = updateSignature;
+
+  document.getElementById("copyBtn").onclick = () => {
+    const t = document.getElementById("htmlOutput");
+    t.select();
+    document.execCommand("copy");
+  };
+
+  // Vista previa inicial
+  updateSignature();
+</script>
+
+</body>
+</html>
